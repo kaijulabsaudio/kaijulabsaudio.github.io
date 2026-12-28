@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Tap by Kaiju Labs</title><meta name="description" content="Big Tap is a practice metronome for iPhone with one giant TAP button."><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><a class="brand" href="index.html">Kaiju Labs</a><nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main>
+<section class="wrap hero"><div><h1>Big Tap</h1><p>A practice metronome for iPhone, built around one giant TAP button.</p></div>
+<div class="unit"><button id="tap" type="button">TAP</button><output id="out">Tap a beat to find its tempo</output></div></section>
+<section class="features"><div class="wrap"><dl>
+<div><dt>Accents and ghost notes</dt><dd>Start from a pattern, then change any step. Ghost notes have their own volume knob.</dd></div>
+<div><dt>Odd meters</dt><dd>Set 1 to 16 beats a bar, with groupings such as 3+2 or 2+2+3.</dd></div>
+<div><dt>Your own click</dt><dd>Load a sound you like practicing to.</dd></div>
+<div><dt>Keeps going</dt><dd>Big Tap plays with the screen locked and remembers your last setup.</dd></div>
+</dl></div></section>
+<script>
+let t=[];const b=document.getElementById('tap'),o=document.getElementById('out');
+function hit(){const n=performance.now();if(t.length&&n-t[t.length-1]>2500)t=[];t.push(n);t=t.slice(-9);
+o.textContent=t.length<2?'Keep tapping':Math.round(60000*(t.length-1)/(n-t[0]))+' BPM'}
+b.addEventListener('pointerdown',e=>{if(e.button===0)hit()});
+b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();b.classList.add('down');hit()}});
+b.addEventListener('keyup',()=>b.classList.remove('down'));b.addEventListener('blur',()=>b.classList.remove('down'));
+b.addEventListener('click',e=>{if(e.detail===0&&performance.now()-(t[t.length-1]||-1e4)>150)hit()});
+</script></main>
+<footer><div class="wrap"><span>© 2026 Kaiju Labs</span><a href="mailto:kaijulabsaudio@gmail.com">kaijulabsaudio@gmail.com</a></div></footer></body></html>
