@@ -1,25 +1,27 @@
-:root{--panel:#c4d0cd;--light:#dfe7e4;--ink:#17231f;--soft:#3b4a45;--red:#c8321f;--deep:#7f1b10}
+:root{--green:#4d5b54;--deep:#14191b;--cream:#ebe3d0;--dim:#c9c1ae;--amber:#ff9d2e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--panel);color:var(--ink);font:400 1.125rem/1.55 "Avenir Next","Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--green);color:var(--cream);font:400 1.125rem/1.55 "Avenir Next","Segoe UI",Arial,sans-serif}
 .wrap{max-width:62rem;margin:auto;padding:0 1.5rem}
 a{color:inherit;text-underline-offset:.2em}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:5px}
 header .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;align-items:center;padding-block:1.25rem}
 .brand{font-weight:800;font-size:1.35rem;text-decoration:none;margin-right:auto}
 nav{display:flex;gap:1.5rem}nav a{padding:.4rem 0;font-weight:600}
 nav a:not([aria-current]){text-decoration:none}
+nav a[aria-current]{text-decoration-color:var(--amber);text-decoration-thickness:3px}
 h1,h2{line-height:1.05;text-wrap:balance;margin:0}
 h1{font-weight:800;font-size:clamp(3rem,9vw,5.5rem);letter-spacing:-.02em}
 h2{font-weight:800;font-size:1.6rem}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding-block:3rem 4.5rem}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding-block:4rem 4.5rem}
 .hero p{font-size:1.3rem;max-width:30ch;margin:1.25rem 0 0}
 .unit{text-align:center}
-#tap{width:min(20rem,74vw);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;font:800 5rem/1 "Avenir Next","Segoe UI",Arial,sans-serif;color:#fff;background:var(--red);box-shadow:0 14px 0 var(--deep),0 14px 0 12px var(--ink)}
-#tap:active,#tap.down{transform:translateY(10px);box-shadow:0 4px 0 var(--deep),0 4px 0 12px var(--ink)}
-#out{display:block;margin-top:3rem;font-weight:600;font-size:1.3rem;font-variant-numeric:tabular-nums}
-.features{background:var(--light);padding-block:3.5rem}
+#tap{width:min(18rem,64vw);aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;font:700 min(7rem,22vw)/1 "DIN Condensed","Avenir Next Condensed","Bahnschrift Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;color:var(--deep);background:linear-gradient(#cac1ac,#ebe3ce);box-shadow:0 0 0 7px var(--deep),0 0 0 17px var(--amber),0 0 0 22px #2a2118,0 0 0 33px #8f9892,0 12px 22px 33px #0005}
+#tap:active,#tap.down{background:linear-gradient(#b5ac97,#d6cdb8);box-shadow:0 0 0 7px var(--deep),0 0 0 17px #ffc06f,0 0 0 22px #2a2118,0 0 0 33px #8f9892,0 0 34px 26px var(--amber)}
+#tap:focus-visible{outline:3px solid var(--cream);outline-offset:38px}
+#out{display:block;margin-top:4rem;font-weight:600;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.features{background:var(--deep);padding-block:3.5rem}
 .features dl{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;margin:0}
-dt{font-weight:800;font-size:1.3rem}dd{margin:.25rem 0 0;color:var(--soft);max-width:46ch}
+dt{font-weight:800;font-size:1.3rem}dd{margin:.25rem 0 0;color:var(--dim);max-width:46ch}
 .text{max-width:44rem;padding-block:2.5rem 5rem}
 .text h1{font-size:clamp(2.5rem,7vw,3.75rem)}.text h2{margin-top:2.5rem}.text p{margin:.6rem 0 0}
 .mail{font-weight:800;font-size:1.3rem;overflow-wrap:anywhere}
